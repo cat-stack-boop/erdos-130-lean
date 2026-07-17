@@ -1,0 +1,63 @@
+\section{Introduction}
+
+For a set $A\subseteq\R^2$, its \emph{integer-distance graph} $G(A)$ has
+vertex set $A$, with distinct $x,y\in A$ adjacent precisely when
+$\lVert x-y\rVert_2$ is a positive integer.  We say that $A$ is in
+\emph{full general position} when no three of its points are collinear and no
+four are concyclic.
+
+Every planar integer-distance graph is countably colorable.  Indeed,
+\[
+  (x,y)\longmapsto (\lfloor 2x\rfloor,\lfloor 2y\rfloor)\in\Z^2
+  \tag{1.1}
+\]
+is a proper coloring: each color class lies in a half-unit square, whose
+diameter is $1/\sqrt2<1$.  The point of the problem is therefore to attain
+this upper bound while retaining full general position and the smallest
+possible nontrivial clique number.
+
+\begin{theorem}\label{thm:main}
+There is a countably infinite set $A\subseteq\R^2$ in full general position
+such that
+\[
+             G(A)=\bigsqcup_{k\geq 1} H_k,
+\]
+where every $H_k$ is finite, connected, and triangle-free, and the numbers
+$\chi(H_k)$ are unbounded.  In particular,
+\[
+             \chi(G(A))=\aleph_0,
+             \qquad \omega(G(A))=2.
+\]
+\end{theorem}
+
+The word ``disjoint'' in the theorem is literal.  Inside each block, two
+points have positive integral distance if and only if their vertices are
+adjacent in the prescribed finite graph; between different blocks no
+positive integral distance occurs.
+
+The proof has four ingredients.  First, a container-and-sampling argument
+produces finite connected triangle-free induced subgraphs of Johnson graphs
+with unbounded chromatic number.  Second, a rational product parametrization
+turns every Johnson edge into a rational distance.  The only collinearities
+and generalized concyclicities forced identically by this model are stars and
+tops, both of which contain Johnson triangles.  Third, every Johnson nonedge
+has a nonsquare squared-distance function.  A simultaneous specialization
+lemma then chooses one rational parameter tuple that preserves all these
+square classes and every required nonvanishing determinant.  Clearing the
+edge denominators gives a faithful integral-distance realization of the
+finite graph in full general position.  Finally, the finite realizations are
+translated one at a time along the cubic curve $(s,s^3)$, avoiding a
+countable collection of forbidden values.
+
+The proof was formalized from first principles in Lean~4 with Mathlib.  The
+formal statement includes countability, infinitude, triangle-freeness, the
+existence of an edge, the exact countable chromatic cardinal, finiteness of
+all connected components, unbounded component chromatic numbers, and clique
+number two.  Section~\ref{sec:formal} records the checked declarations and
+the reproducibility audit.
+
+\paragraph{Statement of AI use.}
+OpenAI Codex was used in developing the proof, constructing the Lean
+formalization, and preparing this manuscript.  The mathematical claims in
+the final development were checked by the Lean kernel; the compiled project
+and its axiom audit are described in Section~\ref{sec:formal}.

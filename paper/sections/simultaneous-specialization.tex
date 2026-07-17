@@ -1,0 +1,130 @@
+\section{Simultaneous specialization and finite realization}
+
+Choosing rational parameters one nonedge at a time would not suffice: a later
+choice could destroy an earlier square class.  We use distinct private primes
+to preserve all of them simultaneously.
+
+\begin{lemma}[Simultaneous specialization]\label{lem:specialization}
+Let $U\subseteq\R^n$ be a nonempty open box.  Let
+$P_1,\dots,P_m\in\Q[T_1,\dots,T_n]$ be nonzero polynomials, none associated
+to a square, and let $A_1,\dots,A_s$ be nonzero polynomials.  There is
+$t\in U\cap\Q^n$ such that every $P_i(t)$ is a nonsquare in $\Q$ and every
+$A_j(t)$ is nonzero.
+\end{lemma}
+
+\begin{proof}
+Factor in the unique factorization domain
+$\Q[T_1,\dots,T_n]$.  For each $i$, select an irreducible factor $g_i$ which
+occurs to odd multiplicity and write
+\begin{equation}\label{eq:target-factorization}
+                 P_i=g_i^{2a_i+1}u_i,\qquad g_i\nmid u_i.
+\end{equation}
+For each open-condition polynomial, remove its full $g_i$-power:
+\[
+             A_j=g_i^{b_{ij}}V_{ij},\qquad g_i\nmid V_{ij}.
+\]
+After multiplying by harmless integer scale factors, let $G_i$ be a primitive
+integral representative of $g_i$, and let $B_i$ be the product of integral
+representatives of $u_i$, all $V_{ij}$, and the finitely many scale and
+denominator guards.  Then
+\begin{equation}\label{eq:coprime-obstacle}
+                         G_i\nmid B_i
+\end{equation}
+over $\Q[T_1,\dots,T_n]$.
+
+We first produce a private prime for each pair $(G_i,B_i)$.  Since $G_i$ is
+nonconstant and irreducible, some coordinate has positive degree.  Regard
+$G_i$ and $B_i$ as polynomials in that coordinate over the polynomial ring
+in the remaining coordinates.  Their leading coefficients are nonzero;
+irreducibility in characteristic zero gives
+\[
+ \operatorname{Res}(G_i,\partial G_i)\neq0,\qquad
+ \operatorname{Res}(G_i,B_i)\neq0,
+\]
+where the resultants are taken in the selected coordinate.  Choose integer
+values of the other coordinates away from the zero sets of these leading
+coefficients and resultants.  We obtain univariate integer polynomials
+$\widetilde G_i,\widetilde B_i$ such that $\widetilde G_i$ is nonconstant and
+squarefree over $\Q$, while the specialized leading coefficients and the
+two relevant resultants are nonzero integers.  Hence, outside the finite set
+of primes dividing these integers, $\widetilde G_i$ has no common root with
+either its derivative or $\widetilde B_i$ modulo $p$.
+
+We use the following elementary form of Schur's theorem
+\cite{Schur1912}: a nonconstant primitive polynomial in $\Z[X]$ has prime
+divisors of its values outside every prescribed finite set.  To recall the
+proof, if all such primes divided a fixed product $P$, choose
+$A=G(a)\neq0$.  Then
+\[
+                    \frac{G(a+APk)}{A}=1+PkH(k)
+\]
+is an integer of absolute value greater than $1$ for large $k$ but has no
+prime divisor in $P$, a contradiction.
+
+Applying this result successively, choose pairwise distinct odd primes $p_i$
+outside every exceptional set and roots $r_i$ of $\widetilde G_i$ modulo
+$p_i$.  The discriminant exclusion makes each root simple, and the resultant
+exclusion gives $\widetilde B_i(r_i)\not\equiv0\pmod{p_i}$.  Among the $p_i$
+lifts of $r_i$ modulo $p_i^2$, exactly one remains a root modulo $p_i^2$;
+choose any other lift.  Reinstating the already specialized coordinates gives
+an integer vector $w_i$ satisfying
+\begin{equation}\label{eq:private-prime}
+ p_i\mid G_i(w_i),\qquad p_i^2\nmid G_i(w_i),\qquad
+ p_i\nmid B_i(w_i).
+\end{equation}
+
+Let $M=\prod_i p_i^2$.  Apply the Chinese remainder theorem coordinatewise
+to obtain one vector $w$ congruent to $w_i$ modulo $p_i^2$ for every $i$.
+Choose a sufficiently large positive integer $D\equiv1\pmod M$.  For each
+coordinate choose $N_j\equiv w_j\pmod M$ with $N_j/D$ in the prescribed
+interval of $U$; this is possible because the interval $D U_j$ eventually
+has length greater than $M$.  Put $t_j=N_j/D$.
+
+Homogenizing each polynomial shows that $D\equiv1\pmod{p_i^2}$ preserves
+the congruences~\eqref{eq:private-prime}.  Since $D$ is a $p_i$-adic unit,
+\[
+       \ord_{p_i}g_i(t)=1,\qquad
+       \ord_{p_i}u_i(t)=0,\qquad
+       \ord_{p_i}V_{ij}(t)=0.
+\]
+Equation~\eqref{eq:target-factorization} gives an odd $p_i$-valuation for
+$P_i(t)$, so $P_i(t)$ is a nonsquare.  Also
+$A_j(t)=g_i(t)^{b_{ij}}V_{ij}(t)$ cannot vanish.  This holds for every $i,j$
+at the one rational point $t\in U$, proving the lemma.  If $m=0$, ordinary
+density of $\Q^n$ and avoidance of finitely many proper polynomial zero sets
+gives the same conclusion.
+\end{proof}
+
+\begin{proposition}[Faithful finite realization]\label{prop:finite-realization}
+Every finite triangle-free induced subgraph $F$ of a Johnson graph has a
+realization by a finite point set $B\subseteq\R^2$ in full general position
+such that two points of $B$ are at positive integral distance if and only if
+their corresponding vertices are adjacent in $F$.
+\end{proposition}
+
+\begin{proof}
+Use the product model of Section~3.  By
+Lemma~\ref{lem:forced-degeneracies}, triangle-freeness makes every relevant
+collision difference, line determinant, and circle determinant a nonzero
+rational function.  Include their cleared numerators and all parameter
+denominators among the open conditions $A_j$, and take the open set $U$ to be
+the box~\eqref{eq:parameter-box}.  For every nonedge, use the polynomial
+$P_{S,T}$ from \eqref{eq:original-numerator}.  Lemma
+\ref{lem:specialization} supplies one rational parameter tuple in the box
+for which all points are distinct, every required determinant is nonzero,
+and every nonedge squared distance is a nonsquare rational number.  The
+latter number is positive because it is the squared distance between
+distinct real points.
+
+By Lemma~\ref{lem:rational-edges}, every edge length is a positive rational
+number.  Choose one positive integer $D$ divisible by the denominator of
+every edge length and dilate the whole configuration by $D$.  Every edge then
+has positive integral length.  If a nonedge with squared length
+$q\in\Q_{>0}$ acquired integral length $n$, then
+\[
+                         q=(n/D)^2,
+\]
+contrary to the nonsquareness of $q$.  Dilation multiplies line determinants
+by $D^2$ and circle determinants by $D^4$, so full general position is
+preserved.  The resulting realization is therefore faithful.
+\end{proof}

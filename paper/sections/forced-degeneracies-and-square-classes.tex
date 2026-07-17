@@ -1,0 +1,208 @@
+\section{Forced degeneracies and nonedge square classes}
+
+A \emph{generalized circle} means either an ordinary circle or a line.  Four
+points $w_j=X_j+iY_j$ lie on a generalized circle exactly when
+\begin{equation}\label{eq:circle-determinant}
+  \det\bigl(1,X_j,Y_j,X_j^2+Y_j^2\bigr)_{j=1}^4=0.
+\end{equation}
+This convention is useful only during the classification; full general
+position still means no three collinear and no four on an ordinary circle.
+
+For equal-size sets, call a collection a \emph{star} if all its members have
+the form $R\cup\{a_j\}$ with the $a_j$ distinct.  Four equal-size sets form a
+\emph{top} if they are four different codimension-one subsets of one set.
+
+\begin{lemma}[Forced degeneracies]\label{lem:forced-degeneracies}
+Let the $u_j$ be algebraically independent real variables and put
+$M_S=\prod_{j\in S}(1+iu_j)$.  Among distinct sets of the same cardinality:
+\begin{enumerate}
+\item three monomial points are identically collinear if and only if their
+sets form a star;
+\item four monomial points lie identically on a generalized circle if and
+only if their sets form a star or a top.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $L=\{1+iu:u\in\R\}$.  We first use the elementary observation that a
+Laurent monomial
+\[
+                 \prod_j(1+iu_j)^{e_j},\qquad e_j\in\{-1,0,1\},
+\]
+belongs identically to $L$ only when it is $1$ or one factor
+$1+iu_j$.  Indeed, sending one variable to infinity rules out a negative
+exponent; after a positive exponent is chosen, varying it forces the product
+of all remaining factors to be $1$.
+
+Consider three sets and remove their common intersection.  If some index
+occurs only in the first set, write $M_{S_1}=\alpha(1+iu_j)$.  As $u_j$
+varies this point runs along the line $\alpha L$.  Identical collinearity
+forces each of $M_{S_2}/\alpha$ and $M_{S_3}/\alpha$ to lie identically in
+$L$; the preceding observation gives the star pattern.  If no index occurs
+once, every remaining index occurs twice.  Equal cardinalities make the three
+pair-block sizes equal.  Collapsing each nonempty block to one variable
+reduces the points to $xy,xz,yz$.  At
+$x=1+i$, $y=1+2i$, $z=1+3i$, their line determinant is nonzero (in the
+normalization used here it is $2$).  Thus this case is not an identity.  The
+converse for a star is immediate because the three varying factors lie on a
+line.
+
+Now take four sets, again with their common intersection removed.  If an
+index occurs once, one point moves along a line while the other three remain
+fixed.  If the fixed points are not collinear, their circle meets that line
+in at most two points, so generalized concyclicity cannot be an identity.  If
+they are collinear, the triple classification makes them a star; equality of
+the two scaled copies of $L$ then forces all four sets to form a star.  If an
+index occurs three times, complementing inside the union sends $w$ to a
+common multiple of $w^{-1}$.  Inversion preserves generalized circles and
+reduces the situation to the occurrence-once case, yielding a top.
+
+It remains that every index occurs twice.  Denote the six pair-block sizes by
+\[
+ a=m_{12},\quad b=m_{13},\quad c=m_{14},\quad
+ d=m_{23},\quad e=m_{24},\quad f=m_{34}.
+\]
+Equality of the four set sizes gives $a=f$, $b=e$, and $c=d$; distinctness
+forces at least two of $a,b,c$ to be positive.  If exactly two are positive,
+an admissible specialization reduces the four monomials, up to a common
+factor, to $xy,x,y,1$; its circle determinant is $4$ at
+$x=1+i$, $y=1+2i$.  If all three are positive, a specialization reduces them
+to $xyz,x,y,z$; its determinant is $22$ at
+$x=1+i$, $y=1+2i$, $z=1+3i$.  Neither case is an identity.  Finally, stars
+are concyclic because they lie on a line, and tops are their images under
+inversion.  This proves both classifications.
+\end{proof}
+
+Every star triple is a Johnson triangle, as is every triple selected from a
+star or top quadruple.  Thus a triangle-free Johnson family has no forced
+collinear triple and no forced generalized-concyclic quadruple.  Distinct
+sets also give distinct monomials.  Consequently all its finitely many
+collision differences, line determinants, and circle determinants are
+nonzero rational functions of the parameters.  The substitution
+$u_j=a(t_j)$ cannot turn any of them into the zero function.  Indeed, for
+every real $u$,
+\[
+ t=\frac{u}{1+\sqrt{1+u^2}}
+ \quad\text{satisfies}\quad
+ a(t)=u,\qquad
+ 1-t^2=\frac{2}{1+\sqrt{1+u^2}}\neq0.
+\]
+Thus the product substitution is surjective on real parameter values; after
+denominators are cleared, a nonidentity in the $u_j$ has a nonzero numerator
+in the $t_j$.  A nonzero real polynomial cannot vanish on an open box, so the
+simultaneous nonvanishing of the finitely many conditions defines a nonempty
+real open subset of the box~\eqref{eq:parameter-box}.
+
+It remains to distinguish Johnson nonedges arithmetically.  The next lemma is
+the square-class calculation on which faithfulness rests.
+
+\begin{lemma}[Nonsquare nonedges]\label{lem:nonsquare-nonedges}
+If $S$ and $T$ are distinct nonadjacent vertices of $J(2r,r)$, then the
+squared-distance function
+\[
+                     \Delta_{S,T}=|z_S-z_T|^2
+\]
+is a nonsquare in $\Q(t_0,\dots,t_{2r-1})$.
+\end{lemma}
+
+\begin{proof}
+Work first over $\Q(i)$.  Make the birational change of variables
+\begin{equation}\label{eq:cayley}
+ v=\frac{1-it}{1+it},\qquad
+ t=\frac{i(v-1)}{v+1}.
+\end{equation}
+If $Q(v)=(1+v^2)/2$ and
+$\overline Q(v)=(1+v^{-2})/2$, direct substitution gives
+\[
+          q(t)=Q(v),\qquad \overline{q(t)}=\overline Q(v).
+\]
+Notice also that $Q(v)\overline Q(v)=((1+v^2)/(2v))^2$ is a square.
+
+Put $H=S\cap T$.  Since $S,T$ are nonadjacent and have equal size,
+$|S\setminus T|=|T\setminus S|\geq2$.  Choose
+$x\in S\setminus T$ and $y\in T\setminus S$, and set
+\[
+ E=(S\setminus T)\setminus\{x\},\qquad
+ F=(T\setminus S)\setminus\{y\}.
+\]
+The sets $E,F$ are disjoint, nonempty, and have equal cardinality.  Let
+\[
+ A=\prod_{j\in E}Q(v_j),\quad B=\prod_{j\in F}Q(v_j),
+ \quad c=B/A,
+\]
+and define $\bar A,\bar B,\bar c$ in the same way with $\overline Q$.
+Algebraic independence and the properties of $E,F$ give $c\neq0,1$.
+After removing the common-core factor and the nonzero square $A\bar A$, the
+square class of $\Delta_{S,T}$ is that of
+\begin{equation}\label{eq:normalized-delta}
+ \bigl(Q(X)-cQ(Y)\bigr)
+ \bigl(\overline Q(X)-\bar c\,\overline Q(Y)\bigr),
+\end{equation}
+where $X=v_x$ and $Y=v_y$.
+
+Over the field of all remaining variables, put
+\[
+ d=cY^2+c-1,\qquad
+ e=\frac{\bar c+(\bar c-1)Y^2}{Y^2}.
+\]
+Up to a nonzero square, expression~\eqref{eq:normalized-delta} is
+\begin{equation}\label{eq:odd-factor}
+                    (X^2-d)(1-eX^2).
+\end{equation}
+The rational function $d$ has a prime divisor of odd order: equivalently,
+$cY^2+c-1$ has two simple zeros over an algebraic closure because
+$c\neq0,1$.  Hence $X^2-d$ is irreducible over the rational-function field in
+$Y$.  It does not divide $1-eX^2$.  Otherwise reduction modulo $X^2-d$ would
+give $de=1$; comparing the coefficients of $Y^2$ and $Y^{-2}$ forces
+$c=\bar c=1$, a contradiction.  Thus the prime divisor $X^2-d$ occurs to odd
+order in \eqref{eq:odd-factor}, proving that \eqref{eq:normalized-delta} is a
+nonsquare.
+
+The change~\eqref{eq:cayley} is birational, so the result returns to the
+original $t$-variables.  Finally, $\Delta_{S,T}$ is fixed by conjugation and
+belongs to $\Q(t_0,\dots,t_{2r-1})$; a square there would remain a square
+after extension of scalars, which we have ruled out.
+\end{proof}
+
+For use in specialization we record the stronger original-coordinate form.
+One has the exact identity
+\[
+ q(t)=\frac{(1-t^2)^2-2it(1-t^2)}{(1+t^2)^2}.
+\]
+Thus, after cross multiplication, there is a Gaussian polynomial
+$N_{S,T}$ such that
+\begin{equation}\label{eq:original-numerator}
+ \Delta_{S,T}=\frac{P_{S,T}}
+ {(D_SD_T)^2},\qquad
+ P_{S,T}=N_{S,T}\overline{N_{S,T}},\qquad
+ D_S=\prod_{j\in S}(1+t_j^2)^2.
+\end{equation}
+The denominator is a polynomial square and is positive at every rational
+point.
+
+The numerator $P_{S,T}$ is not associated to a polynomial square, even after
+all constant square classes are allowed.  Here is a direct bridge, also used
+in the formal proof.  Keep $t_x=X$ and $t_y=Y$ transcendental, choose
+$e\in(S\setminus T)\setminus\{x\}$ and put $t_e=2$, and set all remaining
+parameters to $0$.  Then $q(0)=1$ and
+\[
+ q(2)=\frac{9+12i}{25},\qquad
+ \overline{q(2)}=\frac{9-12i}{25}.
+\]
+The specialized squared distance is a nonzero square scalar times the
+analogous original-coordinate two-variable obstruction, with coefficient
+ratios $1-4i/3$ and $1+4i/3$.  Its discriminant contains the squarefree
+quadratic
+\[
+ (2c-1)Y^2+2iY+(1-2c),\qquad c=1-4i/3,
+\]
+and the corresponding monic quadratic in the outer variable $X$ divides the
+first conjugate factor but not the second.  It therefore occurs to odd order,
+so the specialized expression is not a square in $\C(Y)(X)$.  If
+$P_{S,T}$ were associated to $H^2$, its
+specialization would be a square there, because every nonzero complex
+constant is a square; this is a contradiction.
+
+Since $\Q[t_0,\dots,t_{2r-1}]$ is a unique factorization domain,
+$P_{S,T}$ therefore has an irreducible factor of odd multiplicity.  The next
+section preserves one such factor for every nonedge simultaneously.

@@ -1,0 +1,54 @@
+\section{The rational product model}
+
+Identify $\R^2$ with $\C$.  For a rational parameter $t\neq\pm1$, put
+\begin{equation}\label{eq:product-definitions}
+ a(t)=\frac{2t}{1-t^2},\qquad
+ x(t)=1+i\,a(t),\qquad q(t)=x(t)^{-1},
+ \qquad z_S=\prod_{j\in S}q(t_j).
+\end{equation}
+All Cartesian coordinates of $z_S$ are rational.
+
+\begin{lemma}[Rational Johnson edges]\label{lem:rational-edges}
+Suppose $t_1,\dots,t_n$ are distinct rational numbers in $(0,1)$.  If
+$S=R\cup\{j\}$ and $T=R\cup\{k\}$ with $j\neq k$ and
+$j,k\notin R$, then $|z_S-z_T|$ is a positive rational number.
+\end{lemma}
+
+\begin{proof}
+For $0<t<1$,
+\[
+       |x(t)|=\frac{1+t^2}{1-t^2}\in\Q_{>0}.
+\]
+Moreover,
+\[
+ q(s)-q(t)=i\bigl(a(t)-a(s)\bigr)q(s)q(t).
+\]
+The function $a$ is strictly increasing on $(0,1)$, so the right side is
+nonzero when $s\neq t$, and its norm is rational.  Therefore
+\[
+ |z_S-z_T|=\left(\prod_{h\in R}|q(t_h)|\right)
+             |q(t_j)-q(t_k)|\in\Q_{>0}.
+\]
+\end{proof}
+
+We shall specialize in a fixed rational box in order to make distinctness
+automatic.  If $n=2r$ and the indices are $0,\dots,n-1$, require
+\begin{equation}\label{eq:parameter-box}
+ \frac{3j+1}{3(n+1)}<t_j<\frac{3j+2}{3(n+1)}.
+\end{equation}
+These intervals are pairwise disjoint and contained in $(0,1)$.
+
+The geometric identities are easiest to classify in a polynomially
+equivalent model.  For real indeterminates $u_j$, let
+\[
+       M_S(u)=\prod_{j\in S}(1+iu_j).
+\]
+Writing $x_j=x(t_j)$ and $X=\prod_{j=0}^{2r-1}x_j$, equation
+\eqref{eq:product-definitions} gives
+\begin{equation}\label{eq:common-similarity}
+                  z_S=X^{-1}M_{[2r]\setminus S}(a(t)).
+\end{equation}
+Thus the $z_S$ are obtained from the monomial points indexed by the
+complements of $S$ by one common nonzero similarity.  Complementation
+preserves Johnson adjacency.  It also interchanges the two exceptional
+patterns---stars and tops---which appear in the next section.

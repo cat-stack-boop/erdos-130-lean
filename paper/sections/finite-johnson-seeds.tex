@@ -1,0 +1,137 @@
+\section{Finite Johnson seeds}
+
+Let $J_r=J(2r,r)$ be the graph on the $r$-subsets of $[2r]$, two sets being
+adjacent when their intersection has size $r-1$.  Put
+\[
+      N=\binom{2r}{r}.
+\]
+Thus $J_r$ is $r^2$-regular.
+
+\begin{lemma}\label{lem:johnson-seed}
+For every $k\in\N$ there are $r$ and a finite connected induced subgraph
+$H\subseteq J_r$ which is triangle-free and is not $k$-colorable.
+Consequently finite triangle-free induced subgraphs of Johnson graphs have
+unbounded chromatic number.
+\end{lemma}
+
+\begin{proof}
+We give the container-and-sampling argument, retaining enough quantitative
+detail for later reference.  Let $M$ be the incidence matrix whose rows are
+the $(r-1)$-subsets and whose columns are the $r$-subsets of $[2r]$.  Then
+\[
+               M^{\mathsf T}M=rI+A(J_r).
+\]
+Hence every eigenvalue of $A(J_r)$ is at least $-r$.  If $U\subseteq V(J_r)$
+and $u=|U|$, decomposing its characteristic vector into its constant and
+orthogonal parts gives
+\begin{equation}\label{eq:expansion}
+       2e(U)\geq ru\left(\frac{(r+1)u}{N}-1\right).
+\end{equation}
+
+We next encode every independent set by a small fingerprint.  Fix a
+deterministic tie-breaking rule, initialize $D=V(J_r)$ and $F=\varnothing$,
+and repeat while $|D|>2N/(r+1)$.  Choose a maximum-degree vertex of $J_r[D]$.
+If it belongs to the independent set $I$, put it in $F$ and delete its closed
+neighborhood from $D$; otherwise delete only that vertex.  At termination
+\[
+                   I\subseteq F\cup D.                 \tag{2.2}
+\]
+During a dyadic phase
+\[
+             \frac{N}{2^{j+1}}<|D|\leq\frac{N}{2^j},
+\]
+equation~\eqref{eq:expansion} and the stopping rule show that the average
+degree is at least $r(r+1)/2^{j+2}$.  Apart from the one recorded step which
+may cross the lower phase boundary, every recorded vertex therefore deletes
+at least this many vertices.  There are $O(\log r)$ phases, so for an absolute
+constant $C_1$,
+\begin{equation}\label{eq:fingerprint}
+             |F|\leq C_1\frac{N\log r}{r^2}.
+\end{equation}
+Replaying the deterministic algorithm from $F$ recovers the final $D$.
+Thus the independent sets lie in a family of containers $F\cup D$, every one
+of size at most $3N/r$ for large $r$, and the number of containers is at most
+\begin{equation}\label{eq:container-count}
+ \sum_{\ell\leq C_1N\log r/r^2}\binom{N}{\ell}
+       =\exp\!\left(O\!\left(\frac{N(\log r)^2}{r^2}\right)\right).
+\end{equation}
+
+Retain each vertex independently with probability $p=r^{-8/5}$ and call the
+retained set $W$; write $\mu=pN$.  Choose a sufficiently small absolute
+constant $c>0$ and set
+\[
+        K=\frac{cpr^2}{\log r},
+        \qquad \tau=\left\lceil\frac{\mu}{K}\right\rceil.
+\]
+For a fixed container $C$, the elementary binomial tail estimate gives
+\[
+ \Pr(|W\cap C|\geq\tau)
+   \leq \left(\frac{\e p|C|}{\tau}\right)^{\tau}
+   \leq \left(\frac{3\e K}{r}\right)^{\tau}
+   =\exp\!\left(-\Omega\!\left(
+          \frac{N(\log r)^2}{c r^2}\right)\right).
+\]
+Taking $c$ small relative to the constant implicit in
+\eqref{eq:container-count}, a union bound implies, with probability tending
+to one,
+\begin{equation}\label{eq:alpha-bound}
+                         \alpha(J_r[W])<\tau.
+\end{equation}
+
+Every triangle of $J_r$ is either a star through an $(r-1)$-set or a top
+inside an $(r+1)$-set.  Indeed, if
+$R\cup\{a\}$ and $R\cup\{b\}$ are two of its vertices, a common neighbor is
+either $R\cup\{c\}$ or $(R\setminus\{d\})\cup\{a,b\}$.  It follows that the
+number of triangles is
+\begin{equation}\label{eq:triangles}
+  2\binom{2r}{r+1}\binom{r+1}{3}=O(Nr^3).
+\end{equation}
+The expected number of retained triangles, divided by $\mu$, is therefore
+$O(p^2r^3)=O(r^{-1/5})$.  Chernoff's inequality for $|W|$, Markov's
+inequality for the triangle count, and \eqref{eq:alpha-bound} give one $W$
+for which $|W|\geq 3\mu/4$, there are at most $\mu/8$ retained triangles,
+and \eqref{eq:alpha-bound} holds.  Delete one selected vertex from each
+triangle.  The resulting induced graph $F_r$ is triangle-free, has at least
+$5\mu/8$ vertices, and has independence number less than $\tau$.  Hence
+\[
+       \chi(F_r)\geq\frac{|F_r|}{\alpha(F_r)}
+          =\Omega\!\left(\frac{r^{2/5}}{\log r}\right),
+\]
+which tends to infinity.
+
+For completeness, the formal proof replaces the asymptotic choice by the
+following integer parameters.  Given $k$, take
+\[
+ m=3072k+3,\qquad r=2^{5m},\qquad Q=2^{8m},\qquad
+ L=\left\lfloor\frac{48mN}{r^2}\right\rfloor,\qquad \tau=16L.
+\]
+Assign independently to every vertex one of $Q$ symbols and retain precisely
+the vertices assigned $0$.  Deterministic replay gives at most $r^{3L}$
+fingerprints, and the number of assignments for which some independent set
+of size $\tau$ survives is at most
+\[
+                 r^{3L+\tau}Q^{N-\tau}.
+\]
+If $T$ is the ordered triangle count, then $T\leq2Nr^3$, and double counting
+gives
+\[
+ \sum_{\omega}|W_\omega|=NQ^{N-1},\qquad
+ \sum_{\omega}T(W_\omega)=TQ^{N-3}.
+\]
+The three elementary estimates
+\[
+ 8r^3\leq Q^2,\qquad 4k\tau Q\leq N,\qquad
+ 4r^{3L+\tau}\leq Q^{\tau-1}
+\]
+imply
+\[
+ TQ^{N-3}+k\tau Q^N+N r^{3L+\tau}Q^{N-\tau}
+       <NQ^{N-1}.
+\]
+Consequently some assignment is good and, after deleting all vertices that
+belong to a retained triangle, leaves more than $k\tau$ vertices but no
+independent set of size $\tau$.  It is not $k$-colorable.  Finally, if every
+connected component were $k$-colorable, their colorings could be combined;
+therefore one connected component is still not $k$-colorable.  This proves
+the lemma.
+\end{proof}

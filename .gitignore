@@ -1,0 +1,17 @@
+/.lake/
+**/.lake/
+
+.DS_Store
+*.olean
+*.ilean
+*.o
+*.c
+
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.synctex.gz
+/paper/main.pdf

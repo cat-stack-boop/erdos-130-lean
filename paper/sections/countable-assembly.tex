@@ -1,0 +1,119 @@
+\section{Assembly of the countable set}
+
+The final step places the finite faithful realizations together without
+creating cross-block edges or mixed geometric degeneracies.
+
+\begin{lemma}[Cubic placement]\label{lem:placement}
+Let $P,C\subseteq\R^2$ be finite configurations in full general position.
+There is a translate $C+t$ such that
+\begin{enumerate}
+\item $P\cup(C+t)$ is in full general position;
+\item $P$ and $C+t$ are disjoint;
+\item no point of $P$ is at positive integral distance from a point of
+$C+t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Restrict the translation to the cubic curve
+\[
+                         \gamma(s)=(s,s^3).
+\]
+Every forbidden condition becomes a polynomial equation in $s$.  A collision
+between $p\in P$ and $c+\gamma(s)$ is already excluded by the nonzero linear
+polynomial $c_x+s-p_x$.  For $m\geq1$, a cross-distance equation is
+\begin{equation}\label{eq:cross-distance}
+ (c_x+s-p_x)^2+(c_y+s^3-p_y)^2=m^2,
+\end{equation}
+whose left side minus $m^2$ has degree $6$ and leading coefficient $1$.
+
+For a mixed collinear triple there are two cases: two old and one new point,
+or one old and two new points.  The corresponding line determinants are
+nonzero polynomials.  If the first vanished identically, its third and first
+finite differences would force both coordinates of the two old points to
+coincide.  In the second case the same calculation forces the two new points
+to coincide.  Both conclusions contradict the assumed distinctness.
+
+For mixed concyclic quadruples, write the circle determinant as in
+\eqref{eq:circle-determinant}.  In the three-old/one-new case its sixth finite
+difference is
+\[
+                 -720\,\col(p,q,r),
+\]
+which is nonzero because $P$ has no collinear triple.  The one-old/three-new
+case similarly gives $720\,\col(c,d,e)$.  It remains to consider two old
+points $p\neq q$ and two new points $c\neq d$.  If their circle polynomial
+vanished identically, coefficient comparison would give
+\[
+\begin{aligned}
+A&=(q_x-p_x)(c_y-d_y)+(q_y-p_y)(c_x-d_x)=0,\\
+B&=(q_x-p_x)(c_x-d_x)-(q_y-p_y)(c_y-d_y)=0.
+\end{aligned}
+\]
+But
+\[
+ A^2+B^2
+ =\bigl((q_x-p_x)^2+(q_y-p_y)^2\bigr)
+  \bigl((c_x-d_x)^2+(c_y-d_y)^2\bigr)>0,
+\]
+a contradiction.  Hence every mixed general-position condition is a
+nonzero polynomial in $s$.
+
+There are only finitely many collision, line, and circle polynomials, so
+their roots form a finite set.  The equations~\eqref{eq:cross-distance} range
+over finitely many pairs $(p,c)$ and countably many integers $m$, so all their
+roots form a countable set.  Since $\R$ is uncountable, choose $s$ outside
+this union.  Translation preserves all internal distances and internal
+general-position conditions, and $t=\gamma(s)$ has the required properties.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every $k\geq1$, Lemma~\ref{lem:johnson-seed} gives a finite connected
+triangle-free Johnson graph $H_k$ which is not $k$-colorable.  Apply
+Proposition~\ref{prop:finite-realization} to obtain a faithful finite
+realization $B_k$ in full general position.
+
+Place the blocks inductively.  Suppose $B_1,\dots,B_{k-1}$ have been placed.
+Their union $P_{k-1}$ is finite and in full general position.  Apply
+Lemma~\ref{lem:placement} with $P=P_{k-1}$ and $C=B_k$, and replace $B_k$ by
+the translate supplied by the lemma.  This does not alter the
+integer-distance graph inside $B_k$, creates no integer-distance edge from
+$B_k$ to an earlier block, and leaves the finite-stage union in full general
+position.
+
+Set
+\[
+                           A=\bigcup_{k\geq1}B_k .
+\]
+The blocks are finite, nonempty, and pairwise disjoint, so $A$ is countably
+infinite.  Any proposed collinear triple or concyclic quadruple occurs in a
+finite-stage union, where it is excluded.  Hence $A$ is in full general
+position.  Faithfulness inside the blocks and the absence of cross-block
+integer distances give
+\[
+                          G(A)=\bigsqcup_{k\geq1}H_k.
+\]
+Because each $H_k$ is connected, these are exactly the connected components
+of $G(A)$.  They are finite and triangle-free, and their chromatic numbers
+are unbounded.
+
+If $G(A)$ had a proper coloring with $n<\infty$ colors, its restriction to
+$H_n$ would be an $n$-coloring, a contradiction (the case $n=0$ is excluded
+because $A\neq\varnothing$).  Thus $\chi(G(A))$ is not finite.  Since $A$ is
+countable, an injection $A\hookrightarrow\N$ is itself a proper coloring, so
+$\chi(G(A))\leq\aleph_0$.  Therefore
+\[
+                            \chi(G(A))=\aleph_0.
+\]
+There is no triangle, so $\omega(G(A))\leq2$.  The graph $H_1$ is not
+$1$-colorable and hence contains an edge; therefore
+$\omega(G(A))\geq2$.  This proves $\omega(G(A))=2$ and completes the proof.
+\end{proof}
+
+\begin{remark}
+The theorem of Anning and Erd\H{o}s says that an infinite planar set in which
+\emph{every} pair is at integral distance must be collinear
+\cite{AnningErdos1945}.  Our construction prescribes only selected integral
+distances, and no uniform bound on the sizes of its finite components is
+asserted or needed.
+\end{remark}

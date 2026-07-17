@@ -1,0 +1,71 @@
+\section{Formal verification}\label{sec:formal}
+
+The construction above has been formalized in Lean~4.  The development is
+pinned to the following toolchain:
+\[
+\begin{array}{ll}
+\text{Lean} & 4.30.0\text{-rc2},
+  \quad\text{commit }\texttt{3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc},\\
+\text{Lake} & 5.0.0\text{-src+3dc1a08},\\
+\text{Mathlib} & 4.30.0\text{-rc2},
+  \quad\text{commit }\texttt{5450b53e5ddc75d46418fabb605edbf36bd0beb6}.
+\end{array}
+\]
+The target platform used for the audit was
+\texttt{arm64-apple-darwin24.6.0}.
+
+The formal proof follows the same four layers as the manuscript.  The
+Johnson-container development proves connected triangle-free induced
+families which are not $k$-colorable, using the explicit parameters at the
+end of Lemma~\ref{lem:johnson-seed}.  The geometric files prove the rational
+edge factorization, the exhaustive star/top classification, the
+original-parameter nonsquare numerator, and the scaling theorem.  The
+specialization files implement irreducible odd-factor extraction,
+multivariate slicing, private primes, Chinese remaindering, and simultaneous
+open-condition avoidance.  The placement and assembly files formalize the
+cubic translation argument and the countable union.
+
+The three public declarations are
+\begin{verbatim}
+Erdos130.finite_specialization
+Erdos130.erdos_problem_130_exact
+Erdos130.erdos_problem_130
+\end{verbatim}
+The exact declaration asserts the existence of one set $A\subseteq\R^2$ and,
+in one conjunction, verifies:
+\[
+\begin{gathered}
+\text{full general position},\quad
+\text{countability and infinitude},\quad
+\text{triangle-freeness and the existence of an edge},\\
+\text{a natural-number coloring and no finite coloring},\quad
+\text{finiteness of every connected component},\\
+\text{components not colorable with }n\text{ colors for every }n,\quad
+\text{and clique number two}.
+\end{gathered}
+\]
+Thus the exact cardinal equality is not represented merely by the informal
+word infinite: it is the conjunction of countable colorability and failure of
+$n$-colorability for every $n\in\N$.
+
+From the project root, the checked build commands are
+\begin{verbatim}
+lake env lean --version
+git -C .lake/packages/mathlib rev-parse HEAD
+lake build Erdos130.MainTheorem Erdos130
+\end{verbatim}
+The final command completed successfully with $3184$ jobs.  The repository's
+\texttt{Audit.lean} file imports the root module and runs
+\texttt{\#print axioms} on all three public declarations and on the
+private-prime existence theorem.  Each
+reported exactly
+\[
+             \texttt{propext},\qquad
+             \texttt{Classical.choice},\qquad
+             \texttt{Quot.sound},
+\]
+the standard classical axioms used by Mathlib.  No project-specific axiom
+appears.  A source scan found no \texttt{sorry}, \texttt{admit},
+\texttt{sorryAx}, \texttt{axiom}, or \texttt{unsafe} declaration in the
+release Lean sources.  The kernel-checked entry point therefore has no
+unresolved proof obligation.

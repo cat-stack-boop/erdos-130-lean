@@ -1,0 +1,79 @@
+\documentclass[11pt,letterpaper]{amsart}
+
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[
+  letterpaper,
+  left=.82in,
+  right=.82in,
+  top=.72in,
+  bottom=.78in,
+  headsep=10pt,
+  footskip=20pt
+]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\GP}{\mathrm{GP}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\cyc}{\operatorname{cyc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\e}{\mathrm e}
+
+\title[INTEGER-DISTANCE GRAPHS IN GENERAL POSITION]
+  {Integer-Distance Graphs in General Position}
+\author[LLOYD.H]{Lloyd.H}
+\date{}
+\hypersetup{
+  pdfauthor={Lloyd.H},
+  pdftitle={Integer-Distance Graphs in General Position}
+}
+
+\begin{document}
+
+\begin{abstract}
+For $A\subseteq\R^2$, join two distinct points when their Euclidean distance
+is a positive integer.  We construct a countably infinite set $A$ with no
+three points collinear and no four points concyclic such that its
+integer-distance graph is a disjoint union of finite connected triangle-free
+graphs of unbounded chromatic number.  Consequently its chromatic number is
+exactly $\aleph_0$ and its clique number is exactly $2$.  The construction
+combines sparse induced subgraphs of Johnson graphs, a faithful rational
+product realization, simultaneous preservation of finitely many square
+classes, and a countable generic-translation argument.
+\end{abstract}
+
+\maketitle
+
+\input{sections/introduction}
+\input{sections/finite-johnson-seeds}
+\input{sections/rational-product-realization}
+\input{sections/forced-degeneracies-and-square-classes}
+\input{sections/simultaneous-specialization}
+\input{sections/countable-assembly}
+\input{sections/formal-verification}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,6 @@
+import Erdos130.MainTheorem
+
+#print axioms Erdos130.finite_specialization
+#print axioms Erdos130.erdos_problem_130_exact
+#print axioms Erdos130.erdos_problem_130
+#print axioms Erdos130.Specialization.exists_injective_private_primes_for_multivariate_factors
