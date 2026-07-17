@@ -1,6 +1,6 @@
 # Verification record
 
-Date: 2026-07-17 (AEST)
+Date: 2026-07-17
 
 ## Toolchain
 
@@ -8,7 +8,6 @@ Date: 2026-07-17 (AEST)
   `3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc`
 - Lake `5.0.0-src+3dc1a08`
 - Mathlib commit `5450b53e5ddc75d46418fabb605edbf36bd0beb6`
-- Local audit platform `arm64-apple-darwin24.6.0`
 
 The `lean-toolchain`, `lakefile.toml`, and `lake-manifest.json` files pin the
 toolchain and complete dependency graph.

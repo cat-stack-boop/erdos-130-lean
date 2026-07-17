@@ -26,7 +26,8 @@ Consequently,
 
 The repository pins Lean 4.30.0-rc2 and Mathlib commit
 `5450b53e5ddc75d46418fabb605edbf36bd0beb6`. With
-[elan](https://github.com/leanprover/elan) installed, run:
+[elan](https://github.com/leanprover/elan) and
+[ripgrep](https://github.com/BurntSushi/ripgrep) installed, run:
 
 ```bash
 lake exe cache get
@@ -48,6 +49,8 @@ and checks the axiom reports for the four audited declarations.
 The three declarations are assembled in
 [`Erdos130/MainTheorem.lean`](Erdos130/MainTheorem.lean). The exact theorem
 statement is defined in
+[`Erdos130/TopLevelConditional.lean`](Erdos130/TopLevelConditional.lean), using
+the graph-theoretic predicates from
 [`Erdos130/Definitions.lean`](Erdos130/Definitions.lean).
 
 ## Repository guide
