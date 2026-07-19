@@ -184,7 +184,8 @@ theorem points_clique_number_two (B : BlockConstruction) :
     CliqueNumberTwoOn B.points :=
   ⟨B.points_has_edge, B.points_triangle_free⟩
 
-/-- The eight requested conclusions, bundled for convenient downstream use. -/
+/-- The eight properties of the constructed witness, bundled for convenient
+downstream use. -/
 structure StrongConclusions (B : BlockConstruction) : Prop where
   full_general_position : FullGeneralPosition B.points
   countably_infinite : B.points.Countable ∧ B.points.Infinite

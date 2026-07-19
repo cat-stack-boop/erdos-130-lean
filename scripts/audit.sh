@@ -22,8 +22,8 @@ normalized_output="$(tr '\n' ' ' < "$audit_output" | tr -s '[:space:]' ' ')"
 expected_count="$(printf '%s\n' "$normalized_output" | grep -Fo "$expected" | wc -l | tr -d ' ')"
 all_count="$(printf '%s\n' "$normalized_output" | grep -Fo 'depends on axioms:' | wc -l | tr -d ' ')"
 
-if [[ "$expected_count" -ne 4 || "$all_count" -ne 4 ]]; then
-  echo "Unexpected axiom report. Expected four standard-axiom reports." >&2
+if [[ "$expected_count" -ne 6 || "$all_count" -ne 6 ]]; then
+  echo "Unexpected axiom report. Expected six standard-axiom reports." >&2
   exit 1
 fi
 
