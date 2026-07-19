@@ -23,13 +23,16 @@ multivariate slicing, private primes, Chinese remaindering, and simultaneous
 open-condition avoidance.  The placement and assembly files formalize the
 cubic translation argument and the countable union.
 
-The three public declarations are
+The preferred public declarations are
 \begin{verbatim}
 Erdos130.finite_specialization
-Erdos130.erdos_problem_130_exact
-Erdos130.erdos_problem_130
+Erdos130.erdos_problem_130_strong_partial
+Erdos130.erdos_problem_130_partial
 \end{verbatim}
-The exact declaration asserts the existence of one set $A\subseteq\R^2$ and,
+The original names \texttt{Erdos130.erdos\_problem\_130\_exact} and
+\texttt{Erdos130.erdos\_problem\_130} remain available as compatibility
+aliases.
+The stronger declaration asserts the existence of one set $A\subseteq\R^2$ and,
 in one conjunction, verifies:
 \[
 \begin{gathered}
@@ -46,6 +49,11 @@ Thus the exact cardinal equality is not represented merely by the informal
 word infinite: it is the conjunction of countable colorability and failure of
 $n$-colorability for every $n\in\N$.
 
+Here ``exact'' refers to the exact chromatic and clique values, and to the
+bundled structural properties, of the exhibited witness.  The formal
+statement does not assert an upper bound or an exact extremal value for clique
+numbers over all full-general-position planar sets.
+
 From the project root, the checked build commands are
 \begin{verbatim}
 lake env lean --version
@@ -54,7 +62,7 @@ lake build Erdos130.MainTheorem Erdos130
 \end{verbatim}
 The final command completed successfully with $3184$ jobs.  The repository's
 \texttt{Audit.lean} file imports the root module and runs
-\texttt{\#print axioms} on all three public declarations and on the
+\texttt{\#print axioms} on all five public declarations and on the
 private-prime existence theorem.  Each
 reported exactly
 \[

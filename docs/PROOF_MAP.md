@@ -2,10 +2,15 @@
 
 The Lean development follows the manuscript's main layers.
 
+It formalizes the explicit infinite-chromatic subquestion of Erdős Problem
+130, together with stronger structural properties of its witness. It does not
+determine the global extremal clique number.
+
 ## 1. Statements and graph consequences
 
-- `Erdos130/Definitions.lean` defines the geometric, graph-theoretic, and exact
-  Erdős 130 statements.
+- `Erdos130/Definitions.lean` defines the geometric and graph-theoretic
+  predicates and the strong witness statements for the infinite-chromatic
+  subquestion.
 - `Erdos130/Consequences.lean` derives countability, exact chromatic cardinal,
   finite components, triangle-freeness, and clique number two from a block
   construction.
@@ -58,7 +63,8 @@ The Lean development follows the manuscript's main layers.
 - `Erdos130/Assembly.lean`, `Erdos130/GeometricBlocksCore.lean`, and
   `Erdos130/ConstructionBridge.lean` assemble the finite blocks into one
   countable set.
-- `Erdos130/TopLevelConditional.lean` derives the exact final statement from
-  finite specialization.
+- `Erdos130/TopLevelConditional.lean` derives the strong witness statement
+  from finite specialization.
 - `Erdos130/MainTheorem.lean` removes the last hypothesis and exposes the
-  three public declarations.
+  preferred partial-result declarations and the original compatibility
+  aliases.

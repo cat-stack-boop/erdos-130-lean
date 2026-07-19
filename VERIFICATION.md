@@ -1,6 +1,10 @@
 # Verification record
 
-Date: 2026-07-17
+This audit certifies the stated infinite-chromatic witness theorem and its
+stronger structural form. It does not assert that the separate extremal
+clique-number question in Erdős Problem 130 has been solved.
+
+Date: 2026-07-19
 
 ## Toolchain
 
@@ -37,6 +41,8 @@ lake env lean --trust=0 Audit.lean
 - `#print axioms` reported exactly
   `[propext, Classical.choice, Quot.sound]` for:
   - `Erdos130.finite_specialization`;
+  - `Erdos130.erdos_problem_130_strong_partial`;
+  - `Erdos130.erdos_problem_130_partial`;
   - `Erdos130.erdos_problem_130_exact`;
   - `Erdos130.erdos_problem_130`; and
   - `Erdos130.Specialization.exists_injective_private_primes_for_multivariate_factors`.
